@@ -1,0 +1,153 @@
+{
+  "profile": {
+    "name": "Vihara Samantabhadra",
+    "subtitle": "Tempat umat Buddha di Palembang beribadah, belajar Dharma, dan menumbuhkan cinta kasih sejak 2004.",
+    "intro": "Vihara Samantabhadra berawal dari cita-cita Suhu Jayabhumi. Melihat perkembangan agama Buddha di Kota Palembang, beliau ingin mendirikan vihara baru agar umat memiliki tempat untuk beribadah dan belajar Dharma bersama.",
+    "history": "Vihara ini bermula dari tiga rumah toko (ruko). Bapak Johan Winarta, salah satu investor vihara, menyumbangkan ruko pertama. Umat bergotong royong memperoleh dua ruko lainnya melalui sistem arisan.",
+    "established": "16 April 2004",
+    "address": "Palembang, Sumatera Selatan",
+    "drive_folder": null
+  },
+  "events": [
+    {
+      "slug": "imlek-2027",
+      "title": "Tahun Baru Imlek",
+      "date": "2027-02-06",
+      "time": null,
+      "image": "/images/imlek.webp",
+      "observance": "Hari pertama bulan pertama dalam kalender Tionghoa.",
+      "meaning": "Imlek menandai awal tahun dalam penanggalan Tionghoa. Keluarga berkumpul untuk menghormati orang tua dan leluhur, mengucap syukur, serta memperbarui harapan. Bagi umat Buddha yang merayakannya, tahun baru juga menjadi kesempatan untuk berdamai dan memperkuat tekad berbuat baik.",
+      "preparations": [
+        "Bergotong royong membersihkan ruang puja, halaman, dan perlengkapan altar sebelum malam tahun baru.",
+        "Memasang lampion merah dan menata bunga serta buah segar sebagai persembahan.",
+        "Menyiapkan paket berbagi untuk keluarga yang membutuhkan dan membagi tugas penyambutan umat.",
+        "Pada malam Imlek, berkumpul bersama keluarga untuk makan malam dan saling memaafkan."
+      ],
+      "activities": "Umat mengikuti puja bakti dan berdoa untuk kesejahteraan semua makhluk. Setelah itu, keluarga memberi salam tahun baru, menyampaikan harapan baik kepada para sesepuh, dan berbagi dana.",
+      "sample": true,
+      "uposatha": false
+    },
+    {
+      "slug": "uposatha",
+      "title": "Kebaktian Uposatha",
+      "date": "2004-04-16",
+      "time": null,
+      "image": "/images/pelita.webp",
+      "observance": "Kebaktian Uposatha di Vihara Samantabhadra berlangsung setiap bulan baru (Cue It) dan bulan purnama (Cap Go), pada hari pertama dan kelima belas dalam penanggalan Imlek.",
+      "meaning": "Uposatha memberi umat kesempatan untuk meninjau kembali pikiran, ucapan, dan perbuatan. Pada hari suci ini, umat memperbarui tekad untuk menjaga sila dan melatih perhatian dalam kehidupan sehari-hari.",
+      "preparations": [
+        "Meluangkan waktu untuk merenungkan perilaku sejak kebaktian sebelumnya.",
+        "Mengenakan pakaian sopan dan tiba lebih awal agar dapat memasuki ruang puja dengan tenang.",
+        "Menyiapkan buku puja bakti dan menonaktifkan suara ponsel."
+      ],
+      "activities": "Umat berkumpul untuk mengikuti kebaktian. Latihan pada hari Uposatha dapat mencakup pembacaan doa, meditasi, dan pendalaman Dharma. Sebagian umat juga memilih menjalankan delapan sila.",
+      "sample": false,
+      "uposatha": true
+    },
+    {
+      "slug": "waisak-2027",
+      "title": "Hari Raya Waisak",
+      "date": "2027-05-20",
+      "time": null,
+      "image": "/images/waisak.webp",
+      "observance": "Purnama bulan Waisak, biasanya pada bulan Mei atau Juni.",
+      "meaning": "Trisuci Waisak memperingati kelahiran Pangeran Siddhartha, pencapaian penerangan sempurna, dan parinibbana Buddha Gotama. Ketiga peristiwa ini mengajak umat merenungkan perubahan hidup serta melatih kebijaksanaan dan welas asih.",
+      "preparations": [
+        "Menata altar dengan bunga, air, dan pelita serta menyiapkan ruang meditasi.",
+        "Mengadakan kegiatan bakti sosial dan mengumpulkan dana untuk sesama.",
+        "Berlatih menjaga sila dan menyediakan waktu untuk meditasi menjelang purnama."
+      ],
+      "activities": "Umat mengikuti puja bakti, mendengarkan uraian Dharma, dan bermeditasi bersama. Pradaksina dilakukan dengan berjalan mengelilingi objek penghormatan dengan penuh kesadaran.",
+      "sample": true,
+      "uposatha": false
+    },
+    {
+      "slug": "asadha-2027",
+      "title": "Hari Asadha",
+      "date": "2027-07-18",
+      "time": null,
+      "image": "/images/asadha.webp",
+      "observance": "Purnama bulan Asadha, umumnya pada bulan Juli.",
+      "meaning": "Asadha mengenang pembabaran Dharma pertama oleh Buddha kepada lima pertapa di Taman Rusa Isipatana. Ajaran tentang Empat Kebenaran Mulia mengajak kita memahami penderitaan, sebabnya, kemungkinan berakhirnya, dan jalan menuju akhir penderitaan.",
+      "preparations": [
+        "Membaca pengantar tentang khotbah pertama Buddha dan menyiapkan pertanyaan untuk diskusi.",
+        "Menyiapkan tempat duduk serta teks bacaan bagi peserta puja bakti."
+      ],
+      "activities": "Umat membaca kembali khotbah pertama Buddha, menyimak penjelasan Dharma, dan membahas penerapan Jalan Mulia Berunsur Delapan dalam keseharian.",
+      "sample": true,
+      "uposatha": false
+    },
+    {
+      "slug": "kathina-2027",
+      "title": "Persembahan Kathina",
+      "date": "2027-11-07",
+      "time": null,
+      "image": "/images/kathina.webp",
+      "observance": "Dalam kurun satu bulan setelah berakhirnya masa vassa. Hari pelaksanaan ditentukan bersama Sangha.",
+      "meaning": "Kathina adalah kesempatan bagi umat untuk mempersembahkan kain jubah kepada Sangha setelah masa vassa. Umat berlatih memberi dengan tulus dan bersama-sama mendukung kehidupan para bhikkhu.",
+      "preparations": [
+        "Berkoordinasi dengan Sangha mengenai waktu upacara dan kebutuhan yang sesuai.",
+        "Mengumpulkan dana serta menyiapkan kain jubah dan perlengkapan persembahan."
+      ],
+      "activities": "Sesudah puja bakti, umat mempersembahkan kain jubah kepada Sangha, mendengarkan uraian Dharma tentang kemurahan hati, lalu melimpahkan jasa kebajikan.",
+      "sample": true,
+      "uposatha": false
+    }
+  ],
+  "albums": [
+    {
+      "slug": "kathina-2026",
+      "title": "Dana Kathina",
+      "date": "2026-11-08",
+      "image": "/images/kathina.webp",
+      "description": "Persiapan kain jubah dan bunga untuk persembahan kepada Sangha.",
+      "drive_folder": null,
+      "sample": true
+    },
+    {
+      "slug": "meditasi-2026",
+      "title": "Meditasi Bersama",
+      "date": "2026-09-13",
+      "image": "/images/teratai.webp",
+      "description": "Latihan menyadari napas dan mengembangkan cinta kasih dalam keheningan.",
+      "drive_folder": null,
+      "sample": true
+    },
+    {
+      "slug": "asadha-2026",
+      "title": "Puja Bakti Asadha",
+      "date": "2026-07-29",
+      "image": "/images/asadha.webp",
+      "description": "Pembacaan khotbah pertama Buddha dan perenungan bersama di ruang puja.",
+      "drive_folder": null,
+      "sample": true
+    },
+    {
+      "slug": "waisak-2026",
+      "title": "Trisuci Waisak",
+      "date": "2026-05-31",
+      "image": "/images/waisak.webp",
+      "description": "Penghormatan kepada Buddha dengan persembahan bunga dan meditasi.",
+      "drive_folder": null,
+      "sample": true
+    },
+    {
+      "slug": "uposatha-2026",
+      "title": "Kebaktian Uposatha",
+      "date": "2026-03-03",
+      "image": "/images/pelita.webp",
+      "description": "Pelita di ruang puja saat kebaktian Cap Go.",
+      "drive_folder": null,
+      "sample": true
+    },
+    {
+      "slug": "imlek-2026",
+      "title": "Sambut Imlek",
+      "date": "2026-02-17",
+      "image": "/images/imlek.webp",
+      "description": "Lampion merah menghiasi halaman untuk menyambut tahun baru bersama keluarga.",
+      "drive_folder": null,
+      "sample": true
+    }
+  ]
+}

@@ -1,0 +1,219 @@
+.feedback {
+  background: #f8efe3;
+  border-bottom: 1px solid var(--line);
+}
+.feedback-layout {
+  display: grid;
+  grid-template-columns: 4fr 6fr;
+  gap: 7%;
+  padding-block: clamp(44px, 5vw, 78px);
+}
+.feedback-intro {
+  padding-top: 14px;
+}
+.feedback-intro h2 + p {
+  margin-block: 18px 22px;
+  max-width: 380px;
+  line-height: 1.7;
+  color: #634f41;
+  font-size: 17px;
+}
+.feedback-intro small,
+.inbox-head,
+.inbox-filter,
+.inbox-pages {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.feedback-intro small,
+.feedback-inbox small {
+  color: #735d50;
+  line-height: 1.5;
+  font-size: 14px;
+}
+.feedback form,
+.feedback fieldset,
+.feedback label {
+  min-width: 0;
+}
+.feedback fieldset {
+  border: 0;
+  margin: 0;
+  padding: 0;
+}
+.feedback form > fieldset {
+  display: grid;
+  gap: 19px;
+  font-size: 15px;
+  font-weight: 650;
+}
+.feedback-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+.feedback label span {
+  font-weight: 400;
+  color: #755e50;
+  font-size: 14px;
+}
+.feedback-count {
+  float: right;
+}
+.feedback input:not([type='radio']),
+.feedback select,
+.feedback textarea {
+  width: 100%;
+  display: block;
+  background: var(--paper);
+  margin-top: 8px;
+  border: 1px solid #d4c4b4;
+  border-radius: 12px;
+  padding: 12px 14px;
+  font:
+    400 16px/1.45 'DM Sans Variable',
+    sans-serif;
+  color: var(--ink);
+  resize: vertical;
+}
+.feedback select,
+.feedback input:not([type='radio']) {
+  height: 48px;
+}
+.feedback-topics legend {
+  padding: 0;
+}
+.feedback-topics div {
+  display: flex;
+  margin-top: 8px;
+  gap: 6px;
+}
+.feedback-topics label,
+.inbox-filter button {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 7px;
+  flex: 1;
+  background: var(--paper);
+  border: 1px solid #d4c4b4;
+  border-radius: 12px;
+  min-height: 48px;
+  cursor: pointer;
+  position: relative;
+}
+.feedback-topics input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+.feedback-topics label:has(:focus-visible) {
+  outline: 3px solid #cc8836;
+  outline-offset: 3px;
+}
+.feedback-topics label:has(:checked),
+.inbox-filter button[aria-pressed='true'] {
+  color: var(--rust);
+  border-color: var(--rust);
+  background: #fbe0d2;
+}
+.feedback [role='alert'],
+.feedback-inbox [role='alert'] {
+  color: var(--rust);
+}
+.feedback button:disabled,
+.feedback-inbox button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.feedback-done {
+  align-self: center;
+  padding: 32px;
+  background: var(--paper);
+  border-radius: 18px;
+  color: var(--rust);
+}
+.feedback-done h3 {
+  margin-block: 12px 8px;
+  color: var(--ink);
+  font: 500 23px var(--serif);
+}
+.feedback-done .link,
+.inbox-toggle {
+  margin-top: 22px;
+}
+.manage .inbox-toggle {
+  margin-bottom: 24px;
+}
+.feedback-inbox {
+  padding: clamp(20px, 4vw, 36px);
+  overflow-wrap: anywhere;
+}
+.inbox-head,
+.inbox-pages {
+  justify-content: space-between;
+}
+.inbox-head h2 {
+  font-size: clamp(22px, 4vw, 30px);
+  margin: 0;
+}
+.inbox-head .round {
+  flex-shrink: 0;
+}
+.inbox-filter {
+  margin: 22px 0 16px;
+}
+.inbox-filter button {
+  min-height: 40px;
+  font-size: 14px;
+  font-weight: 650;
+}
+.feedback-inbox > p {
+  font-size: 14px;
+  color: #735d50;
+  margin-bottom: 14px;
+}
+.feedback-inbox article {
+  border-top: 1px solid var(--line);
+  padding-block: 18px;
+}
+.feedback-inbox article strong {
+  color: var(--rust);
+  font-size: 15px;
+}
+.feedback-inbox article p {
+  margin-block: 7px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+}
+.inbox-pages .link,
+.inbox-pages span {
+  font-size: 14px;
+}
+@media (max-width: 1050px) {
+  .feedback-layout {
+    grid-template-columns: 2fr 3fr;
+    gap: 4%;
+  }
+  .feedback-row {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 760px) {
+  .feedback-layout {
+    grid-template-columns: 100%;
+    gap: 28px;
+  }
+  .feedback-intro {
+    padding: 0;
+  }
+  .feedback-intro h2 + p {
+    margin-block: 12px;
+    font-size: 16px;
+  }
+  .feedback form .button {
+    width: 100%;
+  }
+}

@@ -1,0 +1,118 @@
+.manage {
+  max-width: 750px;
+  margin-block: 42px;
+}
+.manage h2 {
+  font-size: 32px;
+  margin: 24px 0;
+}
+.manage label {
+  display: block;
+  font-weight: 600;
+  line-height: 1.5;
+}
+.manage fieldset {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+}
+.manage input:not([type='checkbox']),
+.manage textarea,
+.manage select {
+  width: 100%;
+  min-width: 0;
+  background: white;
+  color: var(--ink);
+  padding: 12px 14px;
+  border-radius: 10px;
+  font:
+    400 16px/1.5 'DM Sans Variable',
+    sans-serif;
+  border: 1px solid #cdbeb4;
+  margin-top: 6px;
+}
+.manage textarea {
+  display: block;
+  min-height: 120px;
+  resize: vertical;
+}
+.manage form,
+.fields {
+  display: grid;
+  gap: 22px;
+}
+.manage form {
+  max-width: 420px;
+}
+.tabs,
+.select-row,
+.save,
+.manage .checkbox {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 22px 0;
+}
+.tabs,
+.save {
+  flex-wrap: wrap;
+}
+.select-row select {
+  margin: 0;
+}
+.tabs {
+  border-bottom: 1px solid var(--line);
+}
+.tabs button {
+  padding-bottom: 9px;
+  font-size: 15px;
+}
+.tabs button[aria-pressed='true'] {
+  color: var(--rust);
+  font-weight: 700;
+  border-bottom: 2px solid;
+}
+.manage .round {
+  flex-shrink: 0;
+}
+.manage .checkbox {
+  margin: 0;
+  gap: 8px;
+}
+.manage .checkbox input {
+  accent-color: var(--rust);
+  width: 18px;
+  height: 18px;
+}
+.save {
+  position: sticky;
+  bottom: 0;
+  padding: 18px 0;
+  background: var(--paper);
+  border-top: 1px solid var(--line);
+}
+.manage button:disabled {
+  cursor: default;
+  opacity: 0.55;
+}
+.manage [role='status'] {
+  color: var(--rust);
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+.photo-upload {
+  display: grid;
+  gap: 12px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 22px;
+}
+.photo-upload p {
+  font-size: 14px;
+  color: #64544a;
+}
+.photo-upload img {
+  width: min(100%, 390px);
+  border-radius: 14px;
+}
