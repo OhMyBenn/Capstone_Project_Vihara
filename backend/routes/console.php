@@ -2,11 +2,13 @@
 
 use App\Services\Content;
 use Illuminate\Support\Facades\Artisan;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Schedule;
 use Illuminate\Validation\ValidationException;
 
 Artisan::command('vihara:export {file}', function (Content $content) {
     $json = json_encode($content->read(false), JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR);
-    if (file_put_contents($this->argument('file'), $json.PHP_EOL) === false) {
+    if (file_put_contents($this->argument('file'), $json . PHP_EOL) === false) {
         return 1;
     }
     $this->info('Data tersimpan.');
@@ -38,3 +40,11 @@ Artisan::command('vihara:import {file} {--force}', function (Content $content) {
     }
     $this->info('Konten berhasil diperbarui.');
 })->purpose('Validasi dan ganti seluruh konten dari JSON');
+
+Schedule::call(function (): void {
+    DB::table('feedback')
+        ->whereNull('email_verified_at')->where('email_verify_until', '<=', now())
+        ->update(['email_address' => null, 'email_verify_until' => null, 'email_verification_hash' => null]);
+    DB::table('feedback')->whereNotNull('email_setup_hash')
+        ->where('created_at', '<=', now()->subHour())->update(['email_setup_hash' => null]);
+})->hourly()->name('hapus-verifikasi-masukan-kedaluwarsa');

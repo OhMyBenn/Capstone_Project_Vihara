@@ -1,0 +1,121 @@
+.email-dialog {
+  width: min(92vw, 490px);
+  padding: clamp(22px, 4vw, 36px);
+  overflow-wrap: anywhere;
+  box-shadow: 0 18px 72px #31190736;
+}
+.email-dialog .email-close {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+}
+.email-caption,
+.email-dialog .email-note,
+.email-actions {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.email-caption {
+  color: #3b6546;
+  font-size: 14px;
+  font-weight: 700;
+  padding-right: 36px;
+  min-height: 30px;
+}
+.email-dialog h2 {
+  font-size: clamp(25px, 4vw, 32px);
+  margin: 16px 0 12px;
+  line-height: 1.2;
+}
+.email-dialog p {
+  font-size: 16px;
+  line-height: 1.55;
+  color: #604c40;
+  margin: 12px 0;
+}
+.email-dialog label {
+  display: block;
+  margin: 24px 0 10px;
+  font-size: 15px;
+  font-weight: 650;
+}
+.email-dialog label span {
+  font-weight: 400;
+  color: #735d50;
+}
+.email-dialog input {
+  display: block;
+  border: 1px solid #d4c4b4;
+  margin-top: 8px;
+  padding: 13px 14px;
+  width: 100%;
+  background: white;
+  border-radius: 12px;
+  font:
+    400 16px/1.4 "DM Sans Variable",
+    sans-serif;
+  color: var(--ink);
+}
+.email-dialog .email-note,
+.email-dialog .email-tip {
+  font-size: 14px;
+  color: #725c4d;
+}
+.email-dialog .email-note {
+  align-items: flex-start;
+}
+.email-note svg {
+  margin-top: 2px;
+}
+.email-dialog .email-tip {
+  border-top: 1px solid var(--line);
+  padding-top: 16px;
+  margin: 24px 0 0;
+}
+.email-dialog .button {
+  padding-inline: 20px;
+  min-height: 46px;
+}
+.email-dialog > .button {
+  margin-top: 24px;
+}
+.email-dialog [role="alert"] {
+  font-size: 15px;
+  color: var(--rust);
+  font-weight: 600;
+}
+.email-actions {
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 24px;
+}
+.email-dialog button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+@media (max-width: 420px) {
+  .email-dialog .email-close {
+    top: 15px;
+    right: 14px;
+  }
+  .email-dialog .button {
+    font-size: 14px;
+    padding-inline: 15px;
+  }
+  .email-dialog .link {
+    font-size: 14px;
+  }
+  .email-dialog p {
+    font-size: 15px;
+  }
+}
+@media (max-width: 375px) {
+  .email-actions {
+    flex-direction: column-reverse;
+  }
+  .email-actions .button {
+    width: 100%;
+  }
+}

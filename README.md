@@ -1,13 +1,14 @@
 # Panduan instalasi Vihara Samantabhadra Palembang
 
-Panduan ini menggunakan **Samantabhadra-Kritik-Saran.zip**. Laravel 13 menyediakan API dan menyimpan data di MySQL. React 19 menampilkan website melalui Vite. Keduanya berjalan di terminal terpisah pada komputer yang sama.
+Panduan ini menggunakan **Samantabhadra-Email.zip**. Laravel 13 menyediakan API dan menyimpan data di MySQL. React 19 menampilkan website melalui Vite. Keduanya berjalan di terminal terpisah pada komputer yang sama.
 
-| Kondisi Anda | Mulai di sini |
-| --- | --- |
-| Baru pertama kali memasang proyek | [Instalasi baru](#instalasi-baru) |
-| Sudah memasang versi MySQL dan ingin menambahkan fitur kritik dan saran | [Pembaruan MySQL](#pembaruan-mysql) |
-| Sudah selesai memasang dan ingin membuka website lagi | [Menjalankan kembali website](#menjalankan-kembali-website) |
-| Menemui pesan kesalahan | [Pemecahan masalah](#pemecahan-masalah) |
+| Kondisi Anda                                                           | Mulai di sini                                               |
+| ---------------------------------------------------------------------- | ----------------------------------------------------------- |
+| Baru pertama kali memasang proyek                                      | [Instalasi baru](#instalasi-baru)                           |
+| Sudah memasang versi MySQL dan ingin menambahkan balasan melalui email | [Pembaruan MySQL](#pembaruan-mysql)                         |
+| Ingin mengaktifkan SMTP dan verifikasi pengunjung                      | [Balasan melalui email](#balasan-melalui-email)             |
+| Sudah selesai memasang dan ingin membuka website lagi                  | [Menjalankan kembali website](#menjalankan-kembali-website) |
+| Menemui pesan kesalahan                                                | [Pemecahan masalah](#pemecahan-masalah)                     |
 
 ## Instalasi baru
 
@@ -15,12 +16,12 @@ Panduan ini menggunakan **Samantabhadra-Kritik-Saran.zip**. Laravel 13 menyediak
 
 Gunakan versi berikut untuk instalasi lokal di Windows, macOS, atau Linux. Klik nama perangkat lunak untuk membuka situs resminya.
 
-| Perangkat lunak | Versi yang disarankan | Cara memeriksa di terminal |
-| --- | --- | --- |
-| [PHP](https://www.php.net/downloads.php) | 8.3 atau lebih baru | `php -v` |
-| [Composer](https://getcomposer.org/download/) | 2.x | `composer --version` |
-| [MySQL Community Edition](https://dev.mysql.com/downloads/mysql/) | 8.0 | `mysql --version` untuk klien, `SELECT VERSION();` untuk server |
-| [Node.js](https://nodejs.org/en/download) dan npm | Node.js 24 LTS atau 22.12+ pada seri 22 | `node -v` dan `npm -v` |
+| Perangkat lunak                                                   | Versi yang disarankan                   | Cara memeriksa di terminal                                      |
+| ----------------------------------------------------------------- | --------------------------------------- | --------------------------------------------------------------- |
+| [PHP](https://www.php.net/downloads.php)                          | 8.3 atau lebih baru                     | `php -v`                                                        |
+| [Composer](https://getcomposer.org/download/)                     | 2.x                                     | `composer --version`                                            |
+| [MySQL Community Edition](https://dev.mysql.com/downloads/mysql/) | 8.0                                     | `mysql --version` untuk klien, `SELECT VERSION();` untuk server |
+| [Node.js](https://nodejs.org/en/download) dan npm                 | Node.js 24 LTS atau 22.12+ pada seri 22 | `node -v` dan `npm -v`                                          |
 
 Instalasi ini telah diuji dengan PHP 8.3.37 dan MySQL Community Edition 8.0.46. Gunakan `composer install` agar versi paket mengikuti `backend/composer.lock` yang kompatibel dengan PHP 8.3.
 
@@ -132,7 +133,7 @@ Sesudah salah satu cara selesai, periksa status dari terminal biasa di folder `b
 php artisan migrate:status
 ```
 
-Semua migrasi, termasuk `create_feedback_table`, seharusnya berstatus **Ran**.
+Semua migrasi, termasuk `add_email_notifications_to_feedback_table`, seharusnya berstatus **Ran**.
 
 ### 6. Aktifkan akses admin
 
@@ -144,7 +145,7 @@ php -r "echo bin2hex(random_bytes(32)), PHP_EOL;"
 
 Salin hasil 64 karakter ke baris `VIHARA_ADMIN_TOKEN=` di **backend/.env**, tepat setelah tanda `=`. Simpan berkas dan simpan salinan kunci di pengelola kata sandi. Kunci ini digunakan saat masuk admin. Biarkan `APP_KEY` dan kata sandi MySQL tetap terpisah.
 
-Jika hanya ingin membuka halaman publik, biarkan `VIHARA_ADMIN_TOKEN` kosong. Akses admin akan dinonaktifkan.
+Untuk mengaktifkan pilihan email setelah pengiriman masukan, ikuti [konfigurasi SMTP](#balasan-melalui-email). Jika hanya ingin membuka halaman publik, biarkan `VIHARA_ADMIN_TOKEN` kosong. Akses admin akan dinonaktifkan.
 
 ### 7. Jalankan backend dan frontend
 
@@ -169,13 +170,13 @@ Biarkan terminal 2 terbuka. Vite meneruskan permintaan `/api` ke Laravel pada po
 
 ### 8. Periksa hasil instalasi
 
-| Halaman | Hasil yang diharapkan |
-| --- | --- |
-| [Beranda](http://localhost:3000/) | Foto vihara, profil, kegiatan, dan dokumentasi tampil. |
-| [Kritik dan Saran](http://localhost:3000/#kritik-saran) | Formulir di footer menyediakan pilihan **Website** dan **Acara**. |
-| [Panel pengurus](http://localhost:3000/kelola) | Masuk dengan kunci dari langkah 6 untuk melihat pengaturan dan kotak masuk. |
+| Halaman                                                 | Hasil yang diharapkan                                                       |
+| ------------------------------------------------------- | --------------------------------------------------------------------------- |
+| [Beranda](http://localhost:3000/)                       | Foto vihara, profil, kegiatan, dan dokumentasi tampil.                      |
+| [Kritik dan Saran](http://localhost:3000/#kritik-saran) | Formulir di footer menyediakan pilihan **Website** dan **Acara**.           |
+| [Panel pengurus](http://localhost:3000/kelola)          | Masuk dengan kunci dari langkah 6 untuk melihat pengaturan dan kotak masuk. |
 
-Untuk menguji penyimpanan di **instalasi lokal**, kirim satu pesan percobaan melalui footer. Muat ulang halaman, masuk sebagai admin dan pilih **Lihat masukan**. Jika pesan muncul, pengiriman dari React dan penyimpanan di MySQL sudah berfungsi. Pesan percobaan ikut tersimpan di database.
+Untuk menguji fitur di **instalasi lokal**, kirim satu pesan percobaan melalui footer, tutup popup, lalu salin kode pribadi. Di tab lain, buka `/kelola`, masuk sebagai admin, pilih **Lihat masukan** lalu **Balas** dan **Kirim balasan**. Buka kembali beranda dan periksa balasan melalui **Cek balasan** dengan kode tadi. Percobaan ini menyimpan pesan dan balasan di database.
 
 ## Menjalankan kembali website
 
@@ -199,7 +200,9 @@ Buka [http://localhost:3000](http://localhost:3000). Tekan **Ctrl+C** di masing-
 
 ## Pembaruan MySQL
 
-Gunakan bagian ini jika versi MySQL sebelumnya sudah berisi data vihara.
+Gunakan bagian ini jika sudah memiliki instalasi MySQL. Pembaruan menambahkan kolom verifikasi dan pengiriman email pada tabel `feedback`. Pesan dan balasan lama tetap tersimpan. Pilihan email tersedia bagi pengunjung saat mengirim masukan baru dengan layanan email aktif.
+
+Jika menggunakan **Pembaruan-Email.zip** dari versi PHP 8.3 dan MySQL 8.0 yang sudah memiliki formulir kritik dan saran, setelah pencadangan pada langkah 1, gabungkan folder `backend` dan `frontend` dari ZIP ke folder proyek yang sama. Misalnya pada Windows, salin keduanya ke `C:\GitHub\Capstone_Project_Vihara`. Pertahankan berkas lokal lainnya. Bandingkan perubahan sendiri terlebih dahulu bila pernah mengedit berkas yang sama. Paket pembaruan menyertakan perubahan untuk versi kode pribadi dan balasan pengurus. Pertahankan file `backend/.env` sendiri. Paket pembaruan tidak mengubah dependensi. Jika dependensi sudah terpasang, lewati `composer install` dan `npm ci`.
 
 1. Cadangkan seluruh database, `backend/.env`, `backend/storage`, dan gambar tambahan di `frontend/public/images`. Gunakan ekspor MySQL atau phpMyAdmin untuk mencakup pesan pengunjung.
 2. Hentikan kedua server. Pasang kode baru sambil mempertahankan konfigurasi lama, termasuk `APP_KEY`, `VIHARA_ADMIN_TOKEN`, koneksi database, dan foto yang sudah diunggah.
@@ -208,30 +211,85 @@ Gunakan bagian ini jika versi MySQL sebelumnya sudah berisi data vihara.
    ```sh
    composer install
    php artisan config:clear
+   php artisan route:clear
    php artisan migrate
    php artisan migrate:status
    ```
 
 4. Dari folder `frontend`, jalankan `npm ci`. Untuk pengembangan lokal, [jalankan kembali website](#menjalankan-kembali-website). Untuk hosting, jalankan `npm run build` lalu terapkan isi `frontend/dist`.
-5. Periksa profil, agenda, album dan menu **Lihat masukan**.
+5. Aktifkan [balasan melalui email](#balasan-melalui-email) di `backend/.env`, lalu uji formulir dan kotak masuk pengurus.
 
 **Hindari `migrate:fresh` dan `migrate:refresh` pada database berisi data.** Keduanya dapat menghapus tabel beserta isinya. Pembaruan ini cukup memakai migrasi yang belum dijalankan. Lewati impor SQL, seeder dan pembuatan kunci baru.
 
+## Balasan melalui email
+
+Pengunjung dapat menerima balasan tanpa membuat akun. Jika layanan email belum aktif, pengunjung tetap memperoleh kode pribadi dan dapat membaca balasan di footer.
+
+### 1. Atur pengiriman di Laravel
+
+Ubah baris yang sesuai di **backend/.env**. Tambahkan `VIHARA_FRONTEND_URL` dan `MAIL_TIMEOUT` jika keduanya belum ada. Isikan alamat website React tempat pengunjung membuka formulir. Nilai ini digunakan untuk membuat tautan verifikasi. Jika dihosting, gunakan alamat publik HTTPS website Anda. Untuk uji lokal pada komputer yang sama, gunakan `http://localhost:3000`.
+
+Contoh konfigurasi untuk penyedia SMTP dengan STARTTLS di port 587. Ganti semua nilai contoh sesuai petunjuk penyedia, termasuk alamat pengirim yang telah disetujui.
+
+```dotenv
+VIHARA_FRONTEND_URL=https://domain-vihara-anda.example
+MAIL_MAILER=smtp
+MAIL_SCHEME=smtp
+MAIL_HOST=smtp.penyedia-anda.example
+MAIL_PORT=587
+MAIL_USERNAME="nama-pengguna-smtp"
+MAIL_PASSWORD="kata-sandi-aplikasi-smtp"
+MAIL_FROM_ADDRESS="pengurus@domain-vihara-anda.example"
+MAIL_FROM_NAME="Vihara Samantabhadra Palembang"
+MAIL_TIMEOUT=12
+QUEUE_CONNECTION=database
+```
+
+- Untuk SMTP dengan TLS langsung di port 465, gunakan `MAIL_SCHEME=smtps` dan `MAIL_PORT=465` bila didukung penyedia. Kosongkan `MAIL_URL` jika tidak menggunakannya. Matikan pelacakan klik pada tautan verifikasi di layanan email agar bagian setelah tanda pagar tetap utuh dan privat.
+- Jika menggunakan Gmail, gunakan host `smtp.gmail.com`, alamat Gmail sebagai nama pengguna dan alamat pengirim, serta sandi aplikasi dari akun yang mendukung fitur tersebut. Gunakan verifikasi dua langkah sesuai ketentuan penyedia.
+- Simpan kredensial hanya di server. Jangan mengunggah `.env` ke GitHub atau menyalin kunci ke React. Pertahankan `APP_KEY` karena Laravel menggunakannya untuk mengenkripsi alamat penerima.
+- Untuk pengujian tanpa mengirim ke penerima sungguhan, jalankan Mailpit lokal. Gunakan `MAIL_HOST=127.0.0.1`, `MAIL_PORT=1025`, `MAIL_SCHEME=smtp`, `MAIL_USERNAME=null`, `MAIL_PASSWORD=null` dan buka inbox Mailpit di `http://localhost:8025` jika menggunakan port bawaan. Atur URL React lokal sesuai keterangan di atas.
+- Nilai awal `MAIL_MAILER=log` menonaktifkan pilihan email pada formulir. Dalam kondisi ini, sistem hanya menawarkan kode pribadi. Gunakan `APP_ENV=production`, `APP_DEBUG=false` dan HTTPS pada hosting.
+
+Dari folder `backend`, jalankan `php artisan config:clear`. Mulai ulang server Laravel serta proses antrean setelah mengganti pengaturan. Untuk domain terpisah, pastikan frontend mengakses API Laravel yang sama dengan tempat masukan disimpan.
+
+### 2. Coba alur pengunjung dan pengurus
+
+1. Kirim masukan di footer. Saat popup muncul, pilih **Lewati** untuk tetap anonim atau masukkan email lalu pilih **Kirim verifikasi**. Simpan kode pribadi setelah popup ditutup. Kode tetap berlaku meskipun pengiriman email gagal.
+2. Periksa kotak masuk atau folder spam. Buka tautan pada email dan tekan **Verifikasi email saya** di website. Tautan hanya berlaku sekali selama 30 menit. Membuka halaman saja tidak mengonfirmasi alamat.
+3. Selama halaman bukti masih terbuka, alamat yang belum terverifikasi bisa dikoreksi lewat **Periksa email verifikasi** lalu **Ubah atau kirim ulang**. Permintaan dapat dibuat hingga satu jam sejak pengiriman masukan. Hanya tautan terbaru yang berlaku. Sistem membatasi permintaan hingga tiga kali per jam untuk satu alamat atau satu bukti pengiriman.
+4. Masuk ke `/kelola`, pilih **Lihat masukan**, pilih **Balas**, kemudian **Kirim balasan**. Setelah alamat terverifikasi, sistem mengirim salinan masukan asli dan jawaban pengurus. Jika pengurus membalas lebih dahulu, email balasan dikirim saat verifikasi berhasil. Alamat email tidak ditampilkan di kotak masuk pengurus.
+5. Uji juga pilihan **Lewati** dengan masukan baru. Pengunjung dapat membuka **Cek balasan** dan memasukkan kode pribadi tanpa menerima email.
+
+### 3. Pengiriman ulang dan pembersihan saat dihosting
+
+Percobaan pengiriman pertama berlangsung otomatis. Jika layanan email bermasalah, balasan tetap tersimpan dan dapat dibaca dengan kode pribadi. Laravel memasukkan pengiriman ulang ke antrean database. Jalankan worker berikut sebagai proses latar di server, misalnya melalui pengelola proses hosting.
+
+```sh
+php artisan queue:work database --timeout=60
+```
+
+Laravel mencoba ulang hingga tiga kali. Jika masih gagal, periksa `php artisan queue:failed`, perbaiki koneksi SMTP, kemudian jalankan `php artisan queue:retry ID` sesuai ID yang tercatat. Pada hosting dengan cron saja, gunakan `php artisan queue:work database --stop-when-empty --timeout=60` tiap menit sebagai alternatif worker tetap.
+
+Atur cron untuk menjalankan `php artisan schedule:run` setiap menit dari folder `backend`. Tugas per jam menghapus alamat yang tidak dikonfirmasi setelah tautan kedaluwarsa dan membersihkan izin pendaftaran yang kedaluwarsa. Untuk pengembangan lokal, jalankan `php artisan schedule:work` di terminal terpisah bila ingin mencoba pembersihan otomatis.
+
+Alamat penerima disimpan terenkripsi selama menunggu pengiriman. Sesudah server email menerima balasan, aplikasi menghapus alamat tersebut dari tabel `feedback` dan mencatat waktu pengiriman. Penerimaan oleh server SMTP belum menjamin email masuk ke kotak masuk. Batasi akses ke database, log, cadangan, dan layanan email.
+
 ## Pemecahan masalah
 
-| Gejala | Yang perlu diperiksa |
-| --- | --- |
-| `php`, `composer`, `node`, atau `npm` tidak dikenali | Pastikan program sudah terpasang dan foldernya masuk ke PATH. Buka ulang terminal, lalu ulangi pemeriksaan versi. |
-| PowerShell memblokir `npm.ps1` | Jalankan `npm.cmd ci` dan `npm.cmd run dev` atau gunakan Command Prompt. |
-| `Could not open input file: artisan` atau `package.json` tidak ditemukan | Gunakan folder `backend` untuk Artisan dan Composer, serta `frontend` untuk npm. |
-| Composer melaporkan versi PHP atau ekstensi tidak cocok | Periksa `php -v`, `php --ini`, dan `composer check-platform-reqs --lock`. Sesuaikan PHP yang dipakai terminal. |
-| `could not find driver` | Aktifkan `pdo_mysql` di berkas konfigurasi yang ditunjukkan oleh `php --ini`. Periksa `php -m` lalu mulai ulang Laravel. |
-| MySQL `1045 Access denied` atau `1049 Unknown database` | Cocokkan nama database, akun, host, izin dan kata sandi dengan langkah 3. Jalankan `php artisan config:clear` setelah mengubah `.env`. |
-| MySQL `Connection refused` | Aktifkan layanan MySQL dan periksa `DB_HOST` serta `DB_PORT`. Port bawaan adalah 3306. |
-| `Table ... feedback doesn't exist` | Periksa `php artisan migrate:status`, lalu jalankan `php artisan migrate` di folder `backend`. |
-| Website gagal memuat informasi | Buka [API lokal](http://127.0.0.1:9000/api/vihara). Pastikan terminal 1 berjalan di port 9000. Untuk galat 500, periksa `backend/storage/logs/laravel.log` dan izin tulis folder `storage` serta `bootstrap/cache`. |
-| Port 3000 atau 9000 sudah terpakai | Periksa apakah proyek sudah berjalan. Hentikan salinan server lama dengan Ctrl+C. Jika port backend diubah, sesuaikan juga tujuan proxy di `frontend/vite.config.js` lalu mulai ulang Vite. |
-| Admin gagal masuk | Periksa `VIHARA_ADMIN_TOKEN` di `backend/.env`, jalankan `php artisan config:clear` dan mulai ulang Laravel. Masukkan nilai kuncinya saja. |
+| Gejala                                                                   | Yang perlu diperiksa                                                                                                                                                                                                |
+| ------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `php`, `composer`, `node`, atau `npm` tidak dikenali                     | Pastikan program sudah terpasang dan foldernya masuk ke PATH. Buka ulang terminal, lalu ulangi pemeriksaan versi.                                                                                                   |
+| PowerShell memblokir `npm.ps1`                                           | Jalankan `npm.cmd ci` dan `npm.cmd run dev` atau gunakan Command Prompt.                                                                                                                                            |
+| `Could not open input file: artisan` atau `package.json` tidak ditemukan | Gunakan folder `backend` untuk Artisan dan Composer, serta `frontend` untuk npm.                                                                                                                                    |
+| Composer melaporkan versi PHP atau ekstensi tidak cocok                  | Periksa `php -v`, `php --ini`, dan `composer check-platform-reqs --lock`. Sesuaikan PHP yang dipakai terminal.                                                                                                      |
+| `could not find driver`                                                  | Aktifkan `pdo_mysql` di berkas konfigurasi yang ditunjukkan oleh `php --ini`. Periksa `php -m` lalu mulai ulang Laravel.                                                                                            |
+| MySQL `1045 Access denied` atau `1049 Unknown database`                  | Cocokkan nama database, akun, host, izin dan kata sandi dengan langkah 3. Jalankan `php artisan config:clear` setelah mengubah `.env`.                                                                              |
+| MySQL `Connection refused`                                               | Aktifkan layanan MySQL dan periksa `DB_HOST` serta `DB_PORT`. Port bawaan adalah 3306.                                                                                                                              |
+| `Table ... feedback doesn't exist`                                       | Periksa `php artisan migrate:status`, lalu jalankan `php artisan migrate` di folder `backend`.                                                                                                                      |
+| Website gagal memuat informasi                                           | Buka [API lokal](http://127.0.0.1:9000/api/vihara). Pastikan terminal 1 berjalan di port 9000. Untuk galat 500, periksa `backend/storage/logs/laravel.log` dan izin tulis folder `storage` serta `bootstrap/cache`. |
+| Port 3000 atau 9000 sudah terpakai                                       | Periksa apakah proyek sudah berjalan. Hentikan salinan server lama dengan Ctrl+C. Jika port backend diubah, sesuaikan juga tujuan proxy di `frontend/vite.config.js` lalu mulai ulang Vite.                         |
+| Admin gagal masuk                                                        | Periksa `VIHARA_ADMIN_TOKEN` di `backend/.env`, jalankan `php artisan config:clear` dan mulai ulang Laravel. Masukkan nilai kuncinya saja.                                                                          |
 
 ## Halaman pengurus
 
@@ -242,9 +300,12 @@ Akses pengelolaan nonaktif jika kunci kosong atau kurang dari 32 karakter. Untuk
 ## Kritik dan Saran
 
 - Buka bagian bawah beranda atau gunakan tautan `/#kritik-saran`. Tanpa masuk akun, pengunjung dapat memilih **Website** atau **Acara**, mengisi nama bila diinginkan, lalu mengirim pesan hingga 2.000 karakter. Untuk kegiatan yang tidak tercantum, pilih **Acara lainnya** dan isi nama kegiatan.
+- Setelah mengirim, pilih **Salin** dan simpan kode pribadi sebelum meninggalkan halaman. Untuk melihat status, pilih **Cek balasan** di footer dari perangkat mana pun. Masukkan kode dan pilih **Lihat balasan**. Jika masih menunggu, gunakan kode yang sama untuk memeriksa kembali. Pengunjung tidak perlu memberikan email atau membuat akun. Email bersifat opsional dan hanya dikirim ke penerima yang mengonfirmasi alamatnya untuk masukan tersebut.
+- Jaga kerahasiaan kode. Siapa pun yang memegangnya bisa melihat balasan dan waktu pengiriman. Di website, nama dan pesan asli hanya tersedia bagi pengurus. Bila pengunjung memilih email, pesan asli juga dikirim ke alamat yang terverifikasi. Kode dibuat acak per masukan. Server hanya menyimpan hash kode sehingga kode yang hilang tidak dapat dipulihkan. Gunakan HTTPS saat dihosting.
 - Pengurus dapat memilih **Lihat masukan** di bagian yang sama setelah masuk mode edit atau dari panel `/kelola`. Filter **Semua**, **Website**, dan **Acara** menampilkan pesan terbaru lebih dahulu, 10 pesan per halaman. Nama acara disimpan saat pesan masuk agar tetap terbaca setelah jadwal berubah.
-- Laravel membatasi pengiriman hingga lima permintaan setiap menit per alamat IP. Gunakan zona waktu Asia/Jakarta. Saat memakai reverse proxy, atur penerusan alamat IP klien dan percayai hanya proxy yang dikelola.
-- Pesan tersimpan di tabel MySQL `feedback` dan tidak disertakan dalam API publik atau ekspor konten `vihara:export`. SQL untuk instalasi baru menyertakan tabel kosong. Cadangan penuh MySQL dapat memuat pesan pribadi. Batasi akses dan jangan memublikasikannya.
+- Aktifkan **Hanya yang belum dibalas** untuk menampilkan masukan yang masih perlu ditanggapi. Pilih **Balas**, tulis tanggapan hingga 2.000 karakter lalu periksa sebelum memilih **Kirim balasan**. Setiap masukan menerima satu balasan tetap. Jika dua admin menjawab bersamaan, sistem menyimpan balasan pertama. Hindari mencantumkan data pribadi di dalam balasan.
+- Laravel membatasi pengiriman hingga lima permintaan dan pengecekan kode hingga sepuluh permintaan setiap menit per alamat IP. Gunakan zona waktu Asia/Jakarta. Saat memakai reverse proxy, atur penerusan alamat IP klien dan percayai hanya proxy yang dikelola.
+- Pesan dan balasan tersimpan di tabel MySQL `feedback` dan tidak disertakan dalam data beranda publik atau ekspor konten `vihara:export`. SQL untuk instalasi baru menyertakan tabel kosong. Cadangan penuh MySQL dapat memuat pesan pribadi. Batasi akses dan jangan memublikasikannya.
 
 ## Mengedit dari halaman website
 
@@ -278,15 +339,19 @@ Halaman pengurus menerima ID folder atau tautan berbentuk `https://drive.google.
 
 ## API, pemeliharaan dan pengujian
 
-| Rute | Fungsi |
-| --- | --- |
-| GET /api/vihara | Profil, kegiatan, dan album 12 bulan terakhir |
-| GET /api/vihara/photo | Foto pengganti setelah diunggah pengurus |
-| POST /api/feedback | Kirim topic (website atau event), message dan name opsional. Untuk event sertakan event_slug atau event_title bila acara di luar daftar. |
-| GET /api/manage/feedback | Kotak masuk pengurus dengan Bearer token. Parameter opsional topic (website atau event) dan page (mulai dari 1). |
-| POST /api/manage/photo | Ganti foto dengan mengirim berkas multipart bernama photo, memerlukan Bearer token |
-| GET /api/manage | Semua konten termasuk arsip dan versi data, memerlukan Bearer token |
-| PUT /api/manage | Simpan objek content dan version hasil pembacaan terakhir dengan Bearer token |
+| Rute                                 | Fungsi                                                                                                                                                                                                                                    |
+| ------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| GET /api/vihara                      | Profil, kegiatan, dan album 12 bulan terakhir                                                                                                                                                                                             |
+| GET /api/vihara/photo                | Foto pengganti setelah diunggah pengurus                                                                                                                                                                                                  |
+| POST /api/feedback                   | Kirim topic (website atau event), message dan name opsional. Untuk event sertakan event_slug atau event_title bila acara di luar daftar. Respons 201 menyertakan code dan email_setup. Nilai email_setup kosong jika layanan belum aktif. |
+| POST /api/feedback/email             | Kirim `setup` dari nilai `email_setup` dan `email` dalam body JSON. Kode pribadi hanya digunakan untuk mengecek balasan.                                                                                                                  |
+| POST /api/feedback/email/verify      | Kirim `token` dari tautan verifikasi dalam body JSON setelah pengguna mengonfirmasi. Tautan lama atau sudah digunakan menghasilkan HTTP 410.                                                                                              |
+| POST /api/feedback/check             | Kirim `code` dalam body JSON. Respons memuat created_at, reply dan replied_at. Kedua kolom balasan bernilai null saat masih menunggu.                                                                                                     |
+| POST /api/manage/feedback/{id}/reply | Kirim `reply` dengan Bearer token admin. Status 409 jika sudah dibalas, 404 jika pesan tidak ada atau tanpa kode.                                                                                                                         |
+| GET /api/manage/feedback             | Kotak masuk pengurus dengan Bearer token. Parameter opsional topic (website atau event), pending=1 untuk antrean balasan, dan page (mulai dari 1).                                                                                        |
+| POST /api/manage/photo               | Ganti foto dengan mengirim berkas multipart bernama photo, memerlukan Bearer token                                                                                                                                                        |
+| GET /api/manage                      | Semua konten termasuk arsip dan versi data, memerlukan Bearer token                                                                                                                                                                       |
+| PUT /api/manage                      | Simpan objek content dan version hasil pembacaan terakhir dengan Bearer token                                                                                                                                                             |
 
 Laravel memvalidasi masukan dan menyimpan perubahan dalam satu transaksi. Respons 409 menandakan data baru telah masuk sejak halaman dibuka. Salin suntingan lokal sebelum memuat ulang. Simpan cadangan di luar direktori publik.
 
